@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoicing Software</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-placeholder">LOGO</div>
+                <div class="logo-text">InvoiceAI</div>
+            </div>
+            <div class="welcome-message">Welcome to Your Smart Invoicing Platform</div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Quick Actions</h2>
+                <div class="card">
+                    <h3>Create New Invoice</h3>
+                    <p>Generate a professional invoice in minutes</p>
+                    <button class="btn" id="newInvoiceBtn">New Invoice</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Financial Overview</h3>
+                    <div class="financial-overview">
+                        <div class="financial-card">
+                            <h3>Total Revenue</h3>
+                            <div class="amount">$12,450</div>
+                        </div>
+                        <div class="financial-card">
+                            <h3>Outstanding</h3>
+                            <div class="amount">$3,250</div>
+                        </div>
+                        <div class="financial-card">
+                            <h3>Overdue</h3>
+                            <div class="amount">$850</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Payment Reminders</h3>
+                    <ul class="reminder-list">
+                        <li class="reminder-item">
+                            <span>Invoice #INV-2023-045</span>
+                            <span class="status-badge status-overdue">Overdue</span>
+                        </li>
+                        <li class="reminder-item">
+                            <span>Invoice #INV-2023-046</span>
+                            <span class="status-badge status-pending">Due in 3 days</span>
+                        </li>
+                        <li class="reminder-item">
+                            <span>Invoice #INV-2023-044</span>
+                            <span class="status-badge status-paid">Paid</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content">
+                <h1>Create New Invoice</h1>
+                
+                <div class="ai-recommendation">
+                    <i class="fas fa-robot ai-icon"></i>
+                    <strong>AI Recommendation:</strong> Based on your client's payment history, we recommend using Template 2 for faster payment. This client typically pays 3 days earlier with visually appealing invoices.
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientSelect">Select Client</label>
+                    <select id="clientSelect">
+                        <option value="">-- Select a client --</option>
+                        <option value="client1">ABC Corporation</option>
+                        <option value="client2">XYZ Enterprises</option>
+                        <option value="client3">Global Solutions Inc.</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="invoiceDate">Invoice Date</label>
+                    <input type="date" id="invoiceDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+                
+                <h2>Choose Template</h2>
+                <div class="template-grid">
+                    <div class="template-card selected" data-template="1">
+                        <div class="template-preview">Template 1 - Professional</div>
+                        <p>Clean and corporate</p>
+                    </div>
+                    <div class="template-card" data-template="2">
+                        <div class="template-preview">Template 2 - Modern</div>
+                        <p>Colorful and engaging</p>
+                    </div>
+                    <div class="template-card" data-template="3">
+                        <div class="template-preview">Template 3 - Minimal</div>
+                        <p>Simple and elegant</p>
+                    </div>
+                </div>
+                
+                <h2>Invoice Items</h2>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceItems">
+                        <tr>
+                            <td><input type="text" placeholder="Item description" class="item-desc"></td>
+                            <td><input type="number" placeholder="Qty" class="item-qty" min="1" value="1"></td>
+                            <td><input type="number" placeholder="Price" class="item-price" min="0" step="0.01"></td>
+                            <td class="item-total">$0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn btn-secondary" id="addItemBtn">Add Item</button>
+                
+                <div class="invoice-total">
+                    Total: <span id="invoiceTotal">$0.00</span>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button class="btn" id="generateInvoiceBtn">Generate Invoice</button>
+                    <button class="btn btn-secondary" id="saveDraftBtn">Save as Draft</button>
+                </div>
+                
+                <div class="invoice-preview" id="invoicePreview" style="display: none;">
+                    <div class="invoice-header">
+                        <div class="invoice-logo">YOUR LOGO</div>
+                        <div class="invoice-details">
+                            <h2>INVOICE</h2>
+                            <p>Invoice #: <span id="previewInvoiceNumber">INV-2023-001</span></p>
+                            <p>Date: <span id="previewInvoiceDate">01/01/2023</span></p>
+                            <p>Due Date: <span id="previewDueDate">15/01/2023</span></p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                        <div>
+                            <h3>From:</h3>
+                            <p>Your Company Name</p>
+                            <p>123 Business Street</p>
+                            <p>City, State 12345</p>
+                            <p>Email: your@email.com</p>
+                        </div>
+                        <div>
+                            <h3>To:</h3>
+                            <p id="previewClient">Client Name</p>
+                            <p id="previewClientAddress">Client Address</p>
+                            <p id="previewClientEmail">client@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewItems">
+                            <!-- Items will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="invoice-total">
+                        Total: <span id="previewTotal">$0.00</span>
+                    </div>
+                    
+                    <div style="margin-top: 40px; text-align: center;">
+                        <p>Thank you for your business!</p>
+                        <button class="btn" style="margin-top: 15px;">Send Invoice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>InvoiceAI &copy; 2023 | Smart Invoicing with AI Integration</p>
+            <p>For support and updates, contact: support@invoiceai.com</p>
+        </footer>
+    </div>
+    <script src="./main.js"></script>
+</body>
+</html>
