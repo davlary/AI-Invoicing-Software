@@ -137,6 +137,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('previewClientAddress').textContent = client.address;
                 document.getElementById('previewClientEmail').textContent = client.email;
             }
+
+            // Add custom template using microsoft
+
+            
+            const template_card = document.getElementById( "template-card");
+            template_card.addEventListener('click', () => {
+            window.open('https://create.microsoft.com/en-us/templates/invoices', '_blank');
+
+            });
+
             
             // Update items in the preview
             function updatePreviewItems() {
